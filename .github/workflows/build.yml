@@ -1,0 +1,37 @@
+# Sprawdza przy każdym pushu, że wszystkie pakiety ćwiczeń budują się na czystym ROS 2 Jazzy.
+# Instaluje tylko zależności potrzebne do budowania (exec_depend typu Nav2/MoveIt/Unitree nie są
+# potrzebne do colcon build). go2_autonomy ma COLCON_IGNORE (wymaga unitree_ros2 + robota).
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  colcon:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src/ros2-intro-exercises
+
+      - name: Zależności do budowania (rosdep)
+        run: |
+          apt-get update -qq
+          rosdep update --rosdistro jazzy
+          rosdep install --from-paths src --ignore-src -y -r --rosdistro jazzy \
+            --dependency-types build --dependency-types buildtool --dependency-types build_export
+
+      - name: colcon build
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --event-handlers console_cohesion-
+
+      - name: Składnia Pythona (szkielety i rozwiązania)
+        run: python3 -m compileall -q src
