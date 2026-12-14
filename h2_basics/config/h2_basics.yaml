@@ -22,6 +22,7 @@ h2_guard:
     max_temp_c: 70.0
     set_arm_sdk_status: true # przy przejęciu włącz zgodę 7109 (jeśli wyłączona), przy oddaniu przywróć
     odom_source: auto        # auto = /odommodestate, a gdy go brak - odometria zliczeniowa
+    lowstate_timeout_s: 0.2  # robot: /lowstate starszy niż tyle -> przerwanie rąk (makieta i symulacja: 0,5 s w launchu)
 
 h2_mock:
   ros__parameters:

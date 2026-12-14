@@ -27,7 +27,7 @@ class GotoPoint(Node):
         self.k_yaw = declare_float(self, 'k_yaw', 1.5)
         self.tol = declare_float(self, 'tol', 0.10)
         self.max_v = declare_float(self, 'max_v', 0.3)
-        self.max_wz = declare_float(self, 'max_wz', 0.5)
+        self.max_wz = declare_float(self, 'max_wz', 0.4)
         rate_hz = declare_float(self, 'rate_hz', 10.0)
         self.odom_timeout_s = declare_float(self, 'odom_timeout_s', 0.5)
 

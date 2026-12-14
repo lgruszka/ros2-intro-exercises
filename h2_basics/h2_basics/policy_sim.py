@@ -12,9 +12,9 @@ Ręce i głowa z arm_sdk: cel = waga * cel_arm_sdk + (1 - waga) * cel_polityki -
 wagę [OFF], ale ze wzmocnieniami modelu z treningu (nie 80 / 1,5 z przykładu) - to uproszczenie symulacji.
 Uwaga (sim_check, 14.12.2026): nasza polityka NIE była uczona z rękami sterowanymi z zewnątrz - ręce z wagą 1
 w trybie chodu przewracają ją w 2 z 4 póz (próba z ukryciem rąk w obserwacji: 4 z 4, wycofana). Dlatego w symulacji
-ręce ćwiczymy w FSM 4 z liną szubienicy, tak jak na robocie. Wbudowany sterownik Unitree to inna sprawa (W14).
+ręce ćwiczymy w FSM 4 na stojaku (gantry), jak na robocie na suwnicy. Wbudowany sterownik Unitree to inna sprawa (W14).
 Tryb 'locked' = FSM 4 (Locked Standing): przeguby trzymane w pozie domyślnej bez polityki, czyli bez kontroli
-równowagi - jak na robocie (dokumentacja H2). Do ćwiczeń z rękami - z liną szubienicy.
+równowagi - jak na robocie (dokumentacja H2). Do ćwiczeń z rękami - na stojaku (set_fixture).
 Szubienica: lina 0,30 m nad tułowiem (wzór z W12 R1) albo stojak (fixture): miednica trzymana kinematycznie w pozie
 z chwili włączenia - do ćwiczeń z rękami w FSM 4 (jedna lina pozwalała tułowiowi powoli przechylać się o ponad 5°
 nawet bez ruchu rąk, a prawdziwa suwnica trzyma robota za oba barki; sprężysty stojak był niestabilny numerycznie).

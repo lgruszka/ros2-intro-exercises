@@ -55,7 +55,7 @@ class H2Sim(H2Mock):
         self.was_fallen = False
         self.get_logger().info(
             f'h2_sim: {sim_dir}, polityka {len(self.sim.joint_names)} przegubów, krok {self.sim.step_dt * 1000:.0f} ms'
-            + (', SZUBIENICA (lina nad tułowiem)' if self.gantry else '') + '. Tylko symulacja!')
+            + (', STOJAK (miednica trzymana w miejscu)' if self.gantry else '') + '. Tylko symulacja!')
 
     def settle_on_gantry(self, seconds=2.0):
         """Stojak trzyma tułów w pozie startowej; 2 s fizyki przed startem zegara, żeby ręce zwisły swobodnie.

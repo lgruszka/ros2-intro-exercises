@@ -42,8 +42,10 @@ Kontrakt (tematy, usługi, komunikaty strażnika): `docs/h2_plan.md` §10 w repo
 ## Instalacja (laptop, ROS 2 Jazzy)
 
 ```bash
+sudo apt update
 sudo apt install -y ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-rosidl-generator-dds-idl \
   ros-jazzy-robot-state-publisher python3-colcon-common-extensions
+echo 'export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp' >> ~/.bashrc   # strażnik i robot: CycloneDDS (patrz niżej)
 mkdir -p ~/h2_ws/src && cd ~/h2_ws/src
 git clone https://github.com/lgruszka/ros2-intro-exercises.git      # zawiera h2_basics
 git clone https://github.com/unitreerobotics/unitree_ros2.git       # wiadomości unitree_api / unitree_go / unitree_hg
@@ -54,6 +56,8 @@ colcon test --packages-select h2_basics && colcon test-result --verbose
 ```
 
 `ros-jazzy-rosidl-generator-dds-idl` jest potrzebne do budowy wiadomości Unitree, a rosdep go nie zainstaluje.
+**CycloneDDS także bez robota:** przy domyślnym FastDDS strażnik dostawał `/lowstate` z przerwami do 0,35 s
+i losowo przerywał ruch rąk (recenzja 15.12.2026). Z CycloneDDS: równo, CPU strażnika ok. 20%.
 Na Humble (PC2 robota) to samo z `humble` w nazwach pakietów.
 
 ## Bez robota: makieta
@@ -91,10 +95,12 @@ Strażnik ostrzega o tym przy starcie i co 10 s. W kodzie odpowiada za to jedna 
 ## W15: symulacja MuJoCo (`h2_sim`)
 
 ```bash
-pip install mujoco==3.11.0 onnxruntime
-bash tools/get_meshes.sh                               # siatki H2 z unitree_rl_mjlab do sim/scene/
-ros2 launch h2_basics sim.launch.py sim_dir:=$(ros2 pkg prefix h2_basics)/../../src/ros2-intro-exercises/h2_basics/sim
-# W14 w symulacji z liną szubienicy:  ... sim.launch.py sim_dir:=... fsm:=4 gantry:=true
+sudo apt install -y python3-pip
+pip install --break-system-packages mujoco==3.11.0 onnxruntime   # Ubuntu 24.04 (PEP 668)
+cd ~/h2_ws/src/ros2-intro-exercises/h2_basics
+bash tools/get_meshes.sh                               # siatki H2 z unitree_rl_mjlab do sim/scene/assets
+ros2 launch h2_basics sim.launch.py sim_dir:=$(pwd)/sim
+# W14 w symulacji na stojaku (miednica trzymana):  ... sim.launch.py sim_dir:=... fsm:=4 gantry:=true
 # upadek (np. po L2+B): ros2 service call /h2/mock/reset std_srvs/srv/Trigger
 ```
 
@@ -106,13 +112,19 @@ sterownik Unitree. Własną politykę trenujesz na maszynie z GPU i eksportujesz
 
 1. Robot podwieszony, oba zatrzymania przećwiczone (moduł Start H2), strefa min. 3 m, dwie osoby: operator
    z pilotem i osoba przy komputerze.
-2. Sieć: kabel w port [12], laptop `192.168.123.99/24`, w `config/cyclonedds_h2.xml` nazwa interfejsu z tym
-   adresem, potem w każdym terminalu:
+2. Sieć: kabel w port [12] (gniazdo RJ45 sieci 192.168.123.x na plecach robota), laptop `192.168.123.99/24`.
+   Laptop z Ubuntu 24.04 + ROS 2 Jazzy albo Docker **na Linuksie** z `--net=host` (Docker Desktop na macOS
+   i Windows nie przepuści DDS do sieci robota). Konfiguracja CycloneDDS raz, potem w każdym terminalu:
    ```bash
+   cp $(ros2 pkg prefix h2_basics)/share/h2_basics/config/cyclonedds_h2.xml ~/cyclonedds_h2.xml
+   ip -br addr                      # nazwa interfejsu z adresem 192.168.123.99, np. enx00e04c680001
+   nano ~/cyclonedds_h2.xml         # NetworkInterface name="..." = ta nazwa
+   # w każdym terminalu (albo w ~/.bashrc):
    export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-   export CYCLONEDDS_URI=file://$(ros2 pkg prefix h2_basics)/share/h2_basics/config/cyclonedds_h2.xml
+   export CYCLONEDDS_URI=file://$HOME/cyclonedds_h2.xml
    ros2 launch h2_basics robot.launch.py
    ```
+   Docker na Linuksie: `docker run -it --net=host -v ~/h2_ws:/root/h2_ws ros:jazzy bash`, w środku to samo.
 3. Test bez ruchu: `ros2 topic echo /h2/state --once` (FSM, zgoda arm_sdk), potem trzymaj R1:
    `deadman_held` ma zmienić się na `true`.
 4. W13: gest (`gesture_demo`), potem `walk_demo` z `vx:=0.1` przy trzymanym R1, dopiero później `goto_point`.

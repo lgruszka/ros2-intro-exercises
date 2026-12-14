@@ -22,7 +22,7 @@ def generate_launch_description():
         Node(package='h2_basics', executable='h2_mock', name='h2_mock', output='screen', emulate_tty=True,
              parameters=[config, {'fsm': LaunchConfiguration('fsm')}]),
         Node(package='h2_basics', executable='h2_guard', name='h2_guard', output='screen', emulate_tty=True,
-             parameters=[config, {'deadman': LaunchConfiguration('deadman')}]),
+             parameters=[config, {'deadman': LaunchConfiguration('deadman'), 'lowstate_timeout_s': 0.5}]),
         Node(package='robot_state_publisher', executable='robot_state_publisher', output='log',
              condition=IfCondition(LaunchConfiguration('rsp')),
              parameters=[{'robot_description': ParameterValue(Command(['cat ', urdf]), value_type=str)}]),

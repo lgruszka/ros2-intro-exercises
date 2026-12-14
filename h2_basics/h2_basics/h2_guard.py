@@ -63,7 +63,7 @@ class H2IO(Node):
     """Odbiór szybkich tematów robota jako surowe bajty; strażnik dekoduje najnowszą ramkę 50 Hz."""
 
     def __init__(self, guard, lowstate_topic):
-        super().__init__('h2_guard_io')
+        super().__init__('h2_guard_io', enable_rosout=False)    # ten węzeł nie loguje
         self.guard = guard
         self.create_subscription(LowState, lowstate_topic, self.on_lowstate, qos_profile_sensor_data, raw=True)
         self.create_subscription(SportModeState, '/odommodestate', self.on_odom, qos_profile_sensor_data, raw=True)
@@ -100,7 +100,10 @@ class H2Guard(Node):
             safe_fraction=declare_float(self, 'safe_fraction', S.SAFE_FRACTION),
             max_track_err=declare_float(self, 'max_track_err', 0.35),
             max_tilt_deg=declare_float(self, 'max_tilt_deg', 5.0),
-            max_temp_c=declare_float(self, 'max_temp_c', 70.0))
+            max_temp_c=declare_float(self, 'max_temp_c', 70.0),
+            # świeżość /lowstate: 0,2 s na robocie (CycloneDDS); makieta i symulacja na laptopie: 0,5 s, bo przy
+            # domyślnym FastDDS zdarzały się przerwy 0,26-0,35 s (recenzja 15.12.2026) i fałszywe przerwania
+            stale_s=declare_float(self, 'lowstate_timeout_s', 0.2))
         self.vel_dt = 1.0 / vel_rate
 
         self.lock = threading.RLock()
@@ -497,6 +500,7 @@ class H2Guard(Node):
             'arms': self.arm.state, 'arm_weight': round(self.arm.weight, 3),
             'arm_block': self.arm.reason,
             'arm_sdk_status': self.arm_sdk_status,
+            'arm_temp_max_c': max(low.get('temps', {}).values(), default=None),
             'gesture': self.gesture_name if (self.gesture_holding or now < self.gesture_until) else '',
             'odom': self.odom_label,
             'lowstate_age_s': round(now - self.low_time, 3) if self.low_time else None,

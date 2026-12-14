@@ -5,9 +5,10 @@
   USTAW NetworkInterface name="..." na interfejs, którym łączysz się z robotem:
     ip -br addr          # szukaj adresu 192.168.123.99 (np. enxXXXX = adapter USB-Ethernet)
   Nazwa adaptera USB potrafi się zmienić po ponownym podłączeniu - sprawdzaj po ADRESIE, nie po nazwie.
-  Użycie (w każdym terminalu):
+  Użycie: skopiuj plik do domu (cp $(ros2 pkg prefix h2_basics)/share/h2_basics/config/cyclonedds_h2.xml ~/),
+  popraw w kopii nazwę interfejsu, potem w każdym terminalu:
     export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-    export CYCLONEDDS_URI=file://$(ros2 pkg prefix h2_basics)/share/h2_basics/config/cyclonedds_h2.xml
+    export CYCLONEDDS_URI=file://$HOME/cyclonedds_h2.xml
 -->
 <CycloneDDS>
     <Domain Id="any">
