@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>h2_basics</name>
+  <version>0.1.0</version>
+  <description>Unitree H2 EDU w ROS 2 (W13-W15): strażnik h2_guard (jedyny węzeł mówiący do robota: limity,
+    czuwak, gesty Unitree, ręce i głowa przez arm_sdk), makieta h2_mock, symulacja h2_sim (MuJoCo + polityka),
+    węzły wzorcowe kursanta. Kurs ROS 2 Intro (LucsRobotics).</description>
+  <maintainer email="lucs.robotics@gmail.com">LucsRobotics</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>rcl_interfaces</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>tf2_ros_py</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <!-- wiadomości Unitree z unitree_ros2 (cyclonedds_ws/src/unitree), budowane w tym samym workspace: -->
+  <exec_depend>unitree_api</exec_depend>
+  <exec_depend>unitree_go</exec_depend>
+  <exec_depend>unitree_hg</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

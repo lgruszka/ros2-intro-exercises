@@ -35,3 +35,8 @@ jobs:
 
       - name: Składnia Pythona (szkielety i rozwiązania)
         run: python3 -m compileall -q src
+
+      - name: Testy bez ROS (logika strażnika H2, CRC arm_sdk, biblioteka póz)
+        run: |
+          apt-get install -y -qq python3-pytest
+          cd src/ros2-intro-exercises/h2_basics && python3 -m pytest -q test

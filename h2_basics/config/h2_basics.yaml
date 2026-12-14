@@ -1,0 +1,42 @@
+# Parametry węzłów h2_basics (kontrakt: docs/h2_plan.md §10 w repo kursu).
+# Limity są celowo niskie. Na robocie podnoś je stopniowo i nigdy na pierwszym uruchomieniu.
+h2_guard:
+  ros__parameters:
+    deadman: remote          # remote = ruch z kodu tylko przy trzymanym przycisku pilota; off = bez czuwaka (tylko makieta/symulacja!)
+    deadman_button: R1       # sam R1 nie ma funkcji na pilocie H2; NIE naciskaj w tym czasie B ani strzałek (R1+B = taniec)
+    max_vx: 0.3              # [m/s] do przodu
+    max_vx_back: 0.2         # [m/s] do tyłu
+    max_vy: 0.15             # [m/s] bokiem
+    max_wz: 0.4              # [rad/s] obrót
+    acc_lin: 0.5             # [m/s^2]
+    acc_ang: 1.0             # [rad/s^2]
+    cmd_timeout_s: 0.5       # cisza na /cmd_vel dłużej niż tyle -> zero
+    duration_s: 0.5          # SetVelocity: robot idzie tyle od ostatniej komendy, potem sam staje
+    vel_rate_hz: 10.0
+    arm_rate_hz: 50.0        # jak oficjalny h2_arm_sdk_dds_example
+    arm_max_speed: 0.5       # [rad/s] ręce
+    head_max_speed: 0.8      # [rad/s] głowa
+    safe_fraction: 0.5       # cele najwyżej w 50% zakresu URDF
+    max_track_err: 0.35      # [rad] uchyb stawu -> przerwanie
+    max_tilt_deg: 5.0        # zmiana pochylenia korpusu -> przerwanie
+    max_temp_c: 70.0
+    set_arm_sdk_status: true # przy przejęciu włącz zgodę 7109 (jeśli wyłączona), przy oddaniu przywróć
+    odom_source: auto        # auto = /odommodestate, a gdy go brak - odometria zliczeniowa
+
+h2_mock:
+  ros__parameters:
+    fsm: 701                 # 701 = chód standardowy (ręce wolne); 4 = stanie zablokowane (do W14)
+    rate_hz: 200.0           # prawdziwy H2: ok. 1038 Hz
+    arm_sdk_status: true
+    deadman_button: R1
+
+goto_point:
+  ros__parameters:
+    odom_topic: /odom
+    k_lin: 0.8
+    k_yaw: 1.5
+    tol: 0.10
+    max_v: 0.3
+    max_wz: 0.4
+    rate_hz: 10.0
+    odom_timeout_s: 0.5

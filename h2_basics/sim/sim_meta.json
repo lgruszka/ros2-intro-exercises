@@ -1,0 +1,322 @@
+{
+  "task": "Unitree-H2-Flat",
+  "mujoco_version": "3.11.0",
+  "decimation": 4,
+  "init_height": 1.03,
+  "joint_names": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_roll_joint",
+    "left_ankle_pitch_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_roll_joint",
+    "right_ankle_pitch_joint",
+    "waist_yaw_joint",
+    "waist_roll_joint",
+    "waist_pitch_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "nu": 29,
+  "observation_layout": [
+    {
+      "name": "base_ang_vel",
+      "dim": [
+        3
+      ]
+    },
+    {
+      "name": "projected_gravity",
+      "dim": [
+        3
+      ]
+    },
+    {
+      "name": "command",
+      "dim": [
+        3
+      ]
+    },
+    {
+      "name": "phase",
+      "dim": [
+        2
+      ]
+    },
+    {
+      "name": "joint_pos",
+      "dim": [
+        29
+      ]
+    },
+    {
+      "name": "joint_vel",
+      "dim": [
+        29
+      ]
+    },
+    {
+      "name": "actions",
+      "dim": [
+        29
+      ]
+    }
+  ],
+  "opt": {
+    "timestep": 0.005,
+    "integrator": 3,
+    "cone": 0,
+    "solver": 2,
+    "jacobian": 2,
+    "iterations": 10,
+    "tolerance": 1e-08,
+    "ls_iterations": 20,
+    "ls_tolerance": 0.01,
+    "ccd_iterations": 50,
+    "impratio": 1.0,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "enableflags": 0,
+    "disableflags": 0
+  },
+  "check": {
+    "actuator_kp": [
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      200.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      150.0,
+      150.0,
+      150.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      40.0,
+      20.0,
+      20.0,
+      20.0,
+      20.0
+    ],
+    "actuator_kd": [
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      3.0,
+      3.0,
+      3.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "actuator_forcerange": [
+      [
+        -360.0,
+        360.0
+      ],
+      [
+        -360.0,
+        360.0
+      ],
+      [
+        -360.0,
+        360.0
+      ],
+      [
+        -360.0,
+        360.0
+      ],
+      [
+        -360.0,
+        360.0
+      ],
+      [
+        -360.0,
+        360.0
+      ],
+      [
+        -360.0,
+        360.0
+      ],
+      [
+        -360.0,
+        360.0
+      ],
+      [
+        -19.0,
+        19.0
+      ],
+      [
+        -19.0,
+        19.0
+      ],
+      [
+        -66.0,
+        66.0
+      ],
+      [
+        -66.0,
+        66.0
+      ],
+      [
+        -120.0,
+        120.0
+      ],
+      [
+        -120.0,
+        120.0
+      ],
+      [
+        -120.0,
+        120.0
+      ],
+      [
+        -54.0,
+        54.0
+      ],
+      [
+        -54.0,
+        54.0
+      ],
+      [
+        -54.0,
+        54.0
+      ],
+      [
+        -54.0,
+        54.0
+      ],
+      [
+        -54.0,
+        54.0
+      ],
+      [
+        -54.0,
+        54.0
+      ],
+      [
+        -54.0,
+        54.0
+      ],
+      [
+        -54.0,
+        54.0
+      ],
+      [
+        -54.0,
+        54.0
+      ],
+      [
+        -54.0,
+        54.0
+      ],
+      [
+        -25.0,
+        25.0
+      ],
+      [
+        -25.0,
+        25.0
+      ],
+      [
+        -25.0,
+        25.0
+      ],
+      [
+        -25.0,
+        25.0
+      ]
+    ],
+    "dof_armature": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01
+    ],
+    "body_mass_total": 75.587457
+  }
+}
